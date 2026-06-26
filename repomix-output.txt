@@ -1,0 +1,291 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
+
+================================================================
+File Summary
+================================================================
+
+Purpose:
+--------
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+
+File Format:
+------------
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  a. A separator line (================)
+  b. The file path (File: path/to/file)
+  c. Another separator line
+  d. The full contents of the file
+  e. A blank line
+
+Usage Guidelines:
+-----------------
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+
+Notes:
+------
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: **/*
+- Files matching these patterns are excluded: node_modules/**, dist/**, build/**, .git/**, *.png, *.jpg, *.jpeg, *.gif, *.mp4, *.zip, *.exe
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+
+
+================================================================
+Directory Structure
+================================================================
+css/style.css
+index.html
+js/blockLayout.js
+README.md
+
+================================================================
+Files
+================================================================
+
+================
+File: css/style.css
+================
+html,
+body {
+  height: 100%;
+  width: 100%;
+  color: #444;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body {
+  background: linear-gradient(180deg, #f9f9f9, #6992c9);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  min-width: 20%;
+  background: rgb(245, 247, 250, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(0.8px);
+  -webkit-backdrop-filter: blur(0.8px);
+  border: 1px solid #f5f7fa;
+  z-index: 1;
+}
+
+h1 {
+  text-align: center;
+  margin: 0 auto;
+  font-size: 50px;
+}
+
+.menu button {
+  width: 80%;
+  margin: 0 auto;
+  border: 1px solid #f5f7fa;
+  border-radius: 16px;
+  background: none;
+  transition: 500ms;
+  color: inherit;
+  font-size: 25px;
+}
+
+button:hover {
+  scale: 1.1;
+}
+
+.color-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+input[type="color"] {
+  width: 80%;
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  transition: 500ms;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+}
+
+input[type="color"]:hover {
+  scale: 1.1;
+}
+
+.color-options {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  margin: 5px;
+}
+
+span {
+  font-size: 20px;
+}
+
+.block {
+  position: absolute;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(0.8px);
+  -webkit-backdrop-filter: blur(0.8px);
+  z-index: -1;
+}
+
+footer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin: 5px;
+  margin-bottom: 0px;
+}
+
+svg.footerIcon {
+  height: 30px;
+  fill: #f5f7fa;
+}
+
+================
+File: index.html
+================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Cool Blocks" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cqb13.me/Cool-Blocks/" />
+    <meta property="og:title" content="Cool Blocks" />
+    <meta property="og:description" content="Bored in school, made some blocks." />
+    <meta property="og:image" content="https://cqb13.me/Cool-Blocks/Logo.png" />
+    <link rel="icon" href="Logo.png" />
+    <link rel="stylesheet" href="css/style.css">
+    <title>Cool Blocks</title>
+</head>
+<body>
+    <div class="menu">
+        <h1>Cool Blocks</h1>
+        <button id="generate">Generate</button>
+        <div class="color-container">
+            <div class="color-options">
+                <span>Block Color</span>
+                <input type="color" value="#496bbe" id="block-color">
+            </div>
+            <div class="color-options">
+                <span>Background Color</span>
+                <input type="color" value="#6992c9" id="background-color">
+            </div>
+        </div>
+    </div>
+    <main>
+        <div id="block-container"></div>
+    </main>
+    <footer>
+        <div>
+            <a class="footerLink" href="https://github.com/cqb13/Cool-Blocks" target="_blank" alt="Vist my github"><svg
+                class="footerIcon" alt="GitHub" viewBox="0 0 16 16">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z">
+                </path>
+              </svg></a>
+        </div>
+    </footer>
+</body>
+<script src="js/blockLayout.js"></script>
+</html>
+
+================
+File: js/blockLayout.js
+================
+const backgroundColorPicker = document.getElementById("background-color");
+const blockColorPicker = document.getElementById("block-color");
+const blocks = document.getElementsByClassName("block");
+const button = document.getElementById("generate");
+var blockAmount;
+generate();
+
+button.addEventListener("click", function () {
+  generate();
+});
+
+blockColorPicker.addEventListener("change", function () {
+  for (var i = 0; i < blocks.length; i++) {
+    blocks[i].style.backgroundColor = blockColorPicker.value;
+  }
+});
+
+backgroundColorPicker.addEventListener("change", function () {
+  document.body.style.background =
+    "linear-gradient(180deg, #f9f9f9, " + backgroundColorPicker.value + ")";
+});
+
+function generate() {
+  var blockAmount = Math.floor(Math.random() * 10) + 1;
+  document.getElementById("block-container").innerHTML = "";
+  for (var i = 0; i < blockAmount; i++) {
+    createBlocks();
+  }
+}
+
+function createBlocks() {
+  var block = document.createElement("div");
+  block.classList.add("block");
+  block.style.height = Math.floor(Math.random() * 20) + 10 + "%";
+  block.style.width = Math.floor(Math.random() * 20) + 10 + "%";
+  block.style.transform = "rotate(" + Math.floor(Math.random() * 180) + "deg)";
+  block.style.left = Math.floor(Math.random() * 80) + "%";
+  block.style.top = Math.floor(Math.random() * 80) + "%";
+  block.style.opacity = Math.random();
+  block.style.backgroundColor = blockColorPicker.value;
+  document.getElementById("block-container").appendChild(block);
+}
+
+================
+File: README.md
+================
+<div align="center">
+  <!-- Logo and Title -->
+  <img src="Logo.png" alt="logo" width="20%"/>
+  <h1>Cool Blocks</a></h1>
+  <p>Was bored during class, made a website.</p>
+
+[Look at cool blocks here!](https://cqb13.github.io/Cool-Blocks/)
+</div>
+
+
+
+
+
+================================================================
+End of Codebase
+================================================================
